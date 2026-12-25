@@ -75,6 +75,19 @@
     regulator-boot-on;
     regulator-always-on;
   };
+
+    gpio10_regulator: gpio10_regulator {
+    status = "ok";
+
+    compatible = "regulator-gpio";
+    regulator-name = "gpio10_regulator";
+
+    gpio = <&pm8998_gpios 10 0>;
+    states = <3300000 1>;
+    enable-active-high;
+    enable-at-boot;
+    regulator-boot-on;
+  };
 };
 
 &soc {
