@@ -268,6 +268,33 @@ void __init setup_arch(char **cmdline_p)
 
 	setup_machine_fdt(__fdt_pointer);
 
+	/* Force EA8074 when the bootloader selects Mate 10 Lite. */
+    {
+    const char old[] = "msm_drm.dsi_display0=dsi_mate10_lite_video_display:";
+
+    const char new[] = "msm_drm.dsi_display0=dsi_ss_ea8074_fhd_cmd_display:";
+
+    size_t old_len = sizeof(old) - 1;
+    size_t new_len = sizeof(new) - 1;
+
+    char *p = strstr(boot_command_line, old);
+
+    if (p &&
+        (p == boot_command_line || p[-1] == ' ') &&
+        (p[old_len] == ' ' || p[old_len] == '\0') &&
+        strlen(boot_command_line) - old_len + new_len
+            < COMMAND_LINE_SIZE) {
+
+        memmove(p + new_len,
+                p + old_len,
+                strlen(p + old_len) + 1);
+
+        memcpy(p, new, new_len);
+
+        pr_info("comma: overriding display selection to EA8074\n");
+    }
+    }
+
 	parse_early_param();
 
 	/*
